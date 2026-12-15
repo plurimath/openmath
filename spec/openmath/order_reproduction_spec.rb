@@ -25,7 +25,9 @@ RSpec.describe OrderReproduction do
   it "measures the current environment and compares matching recorded inputs" do
     actual = JSON.parse(JSON.generate(described_class.run))
     expect(actual.fetch("ruby")).to eq(RUBY_DESCRIPTION)
-    expect(actual.fetch("dependencies").fetch("lutaml-model").fetch("version")).to eq(Gem.loaded_specs.fetch("lutaml-model").version.to_s)
+    # lutaml-model was renamed to lutaml (0.12); the saved record keeps the old name.
+    lutaml = Gem.loaded_specs["lutaml"] || Gem.loaded_specs["lutaml-model"]
+    expect(actual.fetch("dependencies").fetch(lutaml.name).fetch("version")).to eq(lutaml.version.to_s)
     if actual.fetch("ruby") == saved.fetch("ruby") && actual.fetch("dependencies") == saved.fetch("dependencies")
       expect(actual.fetch("adapters")).to eq(saved.fetch("adapters"))
     end
