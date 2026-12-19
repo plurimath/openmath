@@ -81,6 +81,35 @@ module Openmath
 
       model.notom_value = foreign.map { |n| n.to_xml(indent: 0, expand_empty: false) }
       model.notom_positions = positions
+      release_complement_residue(model)
+    end
+
+    # lutaml-model's first-class complement records OMFOREIGN's foreign
+    # children as unmodeled residue and re-emits them on serialization.
+    # The fragments are owned here (verbatim, at recorded positions), so
+    # the complement's copy is released — otherwise serialization emits
+    # both.
+    def release_complement_residue(model)
+      return unless defined?(Lutaml::Model::Complementable) &&
+        model.is_a?(Lutaml::Model::Complementable)
+
+      complement = model.complement
+      return unless complement
+
+      complement.entries.reject! { |entry| foreign_residue?(entry) }
+      complement.unknown_children.delete_if do |_, entries|
+        entries.reject! { |entry| foreign_residue?(entry) }
+        entries.empty?
+      end
+    end
+
+    def foreign_residue?(entry)
+      entry.element? && entry.residue? &&
+        !openmath_namespace?(entry.namespace_uri)
+    end
+
+    def openmath_namespace?(uri)
+      (uri || OPENMATH_NS) == OPENMATH_NS
     end
 
     def place(model, node)
@@ -115,7 +144,7 @@ module Openmath
     end
 
     def openmath_child?(node)
-      (node.namespace_uri || OPENMATH_NS) == OPENMATH_NS
+      openmath_namespace?(node.namespace_uri)
     end
 
     # Element children only, in document order (the walk skips text,
