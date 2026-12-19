@@ -25,8 +25,8 @@ defaults:
 # Commit, generation and digest change together in one deliberate upgrade
 # (the testsuite upgrade flow), in step with spec/fixtures/testsuite-pin.yml.
 env:
-  TESTSUITE_COMMIT: e0e7d49735fcda2a27b3cfe450f6e448551b0c41
-  TESTSUITE_REF: e0e7d49735fcda2a27b3cfe450f6e448551b0c41
+  TESTSUITE_COMMIT: f6fd48290bc935c1a1f7988985a71b6737251ded
+  TESTSUITE_REF: f6fd48290bc935c1a1f7988985a71b6737251ded
   PIN: spec/fixtures/testsuite-pin.yml
 
 jobs:

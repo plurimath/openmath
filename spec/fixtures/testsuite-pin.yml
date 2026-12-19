@@ -6,7 +6,7 @@
 ---
 schema: plurimath-stage/pin/1
 repository: https://github.com/plurimath/plurimath-testsuite
-commit: e0e7d49735fcda2a27b3cfe450f6e448551b0c41
+commit: f6fd48290bc935c1a1f7988985a71b6737251ded
 language: openmath
-generation: 2
-snapshot_digest: sha256:6b16742bacc9817e30cb629282262808d1c4d830bbeb96107251311703a5d4bf
+generation: 3
+snapshot_digest: sha256:ccd70fd9023c58d04b9c86777fa0148ac07b70d50de28cc008a66dfc3e5ab930
