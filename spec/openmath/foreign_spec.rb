@@ -59,6 +59,14 @@ RSpec.describe Openmath::Foreign do
     expect(omi_index).to be < svg_index
   end
 
+  it "emits each foreign fragment exactly once" do
+    inner = "#{mathml}<OMI>5</OMI>#{svg}"
+    output = Openmath.parse(object_with_foreign(inner), version: 2).to_xml
+
+    expect(output.scan(mathml).size).to eq(1)
+    expect(output.scan(svg).size).to eq(1)
+  end
+
   it "round-trips stably through parse and serialization" do
     inner = "#{mathml}<OMI>5</OMI>#{svg}"
     first = Openmath.parse(object_with_foreign(inner), version: 2).to_xml
