@@ -30,8 +30,12 @@ module Openmath
       file = SCHEMA_FILES.fetch(version) do
         raise ArgumentError, "unsupported OpenMath version #{version.inspect}"
       end
-      @schemas ||= {}
-      @schemas[version] ||= Leptris::XML::RelaxNG.parse_file(
+      schemas = if !defined?(Ractor) || Ractor.current == Ractor.main
+                  @schemas ||= {}
+                else
+                  Ractor.current[:openmath_validation_schemas] ||= {}
+                end
+      schemas[version] ||= Leptris::XML::RelaxNG.parse_file(
         File.expand_path("../../schemas/#{file}", __dir__),
       )
     end

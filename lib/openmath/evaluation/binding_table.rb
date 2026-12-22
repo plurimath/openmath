@@ -10,7 +10,7 @@ module Openmath
     # on nothing this table does not bind.
     class BindingTable
       SCHEMA = "openmath-binding-table/1"
-      DATA_PATH = File.expand_path("../../../data/binding-table-1.yml", __dir__)
+      DATA_PATH = File.expand_path("../../../data/binding-table-1.yml", __dir__).freeze
 
       Binding = Struct.new(:cd, :name, :operation) do
         def key

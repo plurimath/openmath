@@ -14,8 +14,8 @@ module Openmath
     # gates that in CI.
     module Portable
       SCHEMA = "openmath-portable-bindings/1"
-      DATA_PATH = File.expand_path("../../../data/portable-bindings.json", __dir__)
-      VECTORS_PATH = File.expand_path("../../../data/replay-vectors.yml", __dir__)
+      DATA_PATH = File.expand_path("../../../data/portable-bindings.json", __dir__).freeze
+      VECTORS_PATH = File.expand_path("../../../data/replay-vectors.yml", __dir__).freeze
 
       module_function
 
