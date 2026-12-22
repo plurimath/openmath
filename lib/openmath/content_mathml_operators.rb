@@ -46,6 +46,6 @@ module Openmath
       "diff" => %w[calculus1 diff],
       "partialdiff" => %w[calculus1 partialdiff],
       "limit" => %w[calculus1 limit],
-    }.freeze
+    }.transform_values(&:freeze).freeze
   end
 end
