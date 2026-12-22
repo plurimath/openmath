@@ -15,6 +15,8 @@ RSpec.describe "Ractor safety" do
     xml = '<OMOBJ xmlns="http://www.openmath.org/OpenMath" version="2.0">' \
           '<OMA><OMS cd="arith1" name="plus"/><OMI>1</OMI><OMI>2</OMI></OMA></OMOBJ>'
     expected = Openmath.parse(xml, version: 2)
+    # Warm constants that the worker does not autoload on Ruby < 3.4.
+    Openmath.valid?(xml, version: 2)
 
     actual = ractor_value(Ractor.new(xml) do |input|
       object = Openmath.parse(input, version: 2)
