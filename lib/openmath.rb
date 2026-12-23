@@ -5,6 +5,7 @@ require "lutaml/model"
 module Openmath
   autoload :VERSION, "openmath/version"
   autoload :CommonElements, "openmath/common_elements"
+  autoload :Context, "openmath/context"
   autoload :Namespace, "openmath/namespace"
   autoload :V2, "openmath/v2"
   autoload :V3, "openmath/v3"
