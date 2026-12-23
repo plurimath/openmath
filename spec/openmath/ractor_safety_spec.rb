@@ -28,4 +28,17 @@ RSpec.describe "Ractor safety" do
     expect(actual[1]).to be(true)
     expect(actual[2]).to eq(expected_xml)
   end
+  it "scopes Context.with and restores the previous context" do
+    other = Openmath::Context.new
+    scoped = Openmath::Context.with(other) { Openmath::Context.current }
+
+    expect([scoped, Openmath::Context.current])
+      .to eq([other, Openmath::Context.default])
+  end
+
+  it "keeps thread-local state to the Context's own scope" do
+    Openmath::Validation.schema(2)
+
+    expect(Thread.current.keys.grep(/openmath/)).to be_empty
+  end
 end

@@ -25,19 +25,17 @@ module Openmath
 
     module_function
 
-    # The vendored RelaxNG schema for the version, parsed once per process.
+    # The vendored RelaxNG schema for the version, parsed once per Ractor's
+    # Context.
     def schema(version)
       file = SCHEMA_FILES.fetch(version) do
         raise ArgumentError, "unsupported OpenMath version #{version.inspect}"
       end
-      schemas = if !defined?(Ractor) || Ractor.current == Ractor.main
-                  @schemas ||= {}
-                else
-                  Ractor.current[:openmath_validation_schemas] ||= {}
-                end
-      schemas[version] ||= Leptris::XML::RelaxNG.parse_file(
-        File.expand_path("../../schemas/#{file}", __dir__),
-      )
+      Openmath::Context.current.fetch([:schema, version]) do
+        Leptris::XML::RelaxNG.parse_file(
+          File.expand_path("../../schemas/#{file}", __dir__),
+        )
+      end
     end
 
     # Validates the document against the version's schema. Returns the list
