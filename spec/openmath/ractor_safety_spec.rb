@@ -41,4 +41,37 @@ RSpec.describe "Ractor safety" do
 
     expect(Thread.current.keys.grep(/openmath/)).to be_empty
   end
+
+  it "evaluates an application in a worker Ractor" do
+    xml = '<OMOBJ xmlns="http://www.openmath.org/OpenMath" version="2.0">' \
+          '<OMA><OMS cd="arith1" name="plus"/><OMI>1</OMI><OMI>2</OMI></OMA></OMOBJ>'
+    expected = Openmath.evaluate(Openmath.parse(xml, version: 2))
+
+    actual = ractor_value(Ractor.new(xml) do |input|
+      Openmath.evaluate(Openmath.parse(input, version: 2))
+    end)
+
+    expect(actual).to eq(expected)
+  end
+
+  it "checks STS signatures in a worker Ractor" do
+    xml = '<OMOBJ xmlns="http://www.openmath.org/OpenMath" version="2.0">' \
+          '<OMA><OMS cd="arith1" name="plus"/><OMI>1</OMI><OMI>2</OMI></OMA></OMOBJ>'
+    sts = File.expand_path("../fixtures/sts/arith1.sts", __dir__)
+    expected = Openmath.evaluate(Openmath.parse(xml, version: 2),
+                                 signatures: Openmath::CD::Signatures.load(sts))
+
+    actual = ractor_value(Ractor.new(xml, sts) do |input, path|
+      Openmath.evaluate(Openmath.parse(input, version: 2),
+                        signatures: Openmath::CD::Signatures.load(path))
+    end)
+
+    expect(actual).to eq(expected)
+  end
+
+  it "shares the evaluation registries as read-only content" do
+    expect(Ractor.shareable?(Openmath::Evaluation::Operations::REGISTRY)).to be(true)
+    expect(Ractor.shareable?(Openmath::Evaluation::SignatureChecker::SETNAME_PREDICATES))
+      .to be(true)
+  end
 end

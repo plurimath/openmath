@@ -23,6 +23,11 @@ module Openmath
         Thread.current[SCOPE_KEY] = previous
       end
 
+      # Deep-freezes +value+ so that it can be read from non-main Ractors.
+      def share(value)
+        defined?(Ractor) ? Ractor.make_shareable(value) : value
+      end
+
       def default
         if !defined?(Ractor) || Ractor.current == Ractor.main
           DEFAULT_LOCK.synchronize { @default ||= new }

@@ -15,13 +15,13 @@ module Openmath
     # free type variables, unknown constructs — are advisory and never
     # refuse.
     module SignatureChecker
-      SETNAME_PREDICATES = {
+      SETNAME_PREDICATES = Context.share({
         "N" => ->(value) { value.is_a?(Integer) },
         "Z" => ->(value) { value.is_a?(Integer) },
         "Q" => ->(value) { value.is_a?(Rational) || value.is_a?(Integer) },
         "R" => ->(value) { value.is_a?(Numeric) },
         "P" => ->(value) { value.is_a?(Numeric) && value.positive? },
-      }.freeze
+      })
 
       NUMERIC_CONSTRUCTS = %w[nassoc assoc].freeze
 
