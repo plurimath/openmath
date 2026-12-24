@@ -5,7 +5,7 @@ require "moxml"
 module Openmath
   # Foreign-markup capture for OMFOREIGN (the schema's notOM content).
   #
-  # lutaml-model's mapping DSL has no representation for arbitrary-markup
+  # lutaml's mapping DSL has no representation for arbitrary-markup
   # children, so capture rides a source-side pass: after the typed parse,
   # the document is re-walked with Moxml in parallel with the model
   # tree, and every OMFOREIGN's foreign children (elements outside the
@@ -84,7 +84,7 @@ module Openmath
       release_complement_residue(model)
     end
 
-    # lutaml-model's first-class complement records OMFOREIGN's foreign
+    # lutaml's first-class complement records OMFOREIGN's foreign
     # children as unmodeled residue and re-emits them on serialization.
     # The fragments are owned here (verbatim, at recorded positions), so
     # the complement's copy is released — otherwise serialization emits
