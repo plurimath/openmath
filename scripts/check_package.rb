@@ -37,7 +37,7 @@ module PackageCheck
       end
 
       # Pin the already activated dependencies, including a git-sourced
-      # lutaml-model, while resolving openmath from the scratch GEM_HOME.
+      # lutaml, while resolving openmath from the scratch GEM_HOME.
       gemfile = File.join(scratch, "Gemfile")
       dependencies = Gem.loaded_specs.values.reject { |dep| %w[openmath bundler].include?(dep.name) }
       File.write(gemfile, (["gem 'openmath', '= #{spec.version}'"] + dependencies.map do |dep|

@@ -17,7 +17,7 @@ module OrderReproduction
   class UnsupportedOptionError < StandardError; end
   class CoverageError < StandardError; end
 
-  # The two models and inputs from lutaml-model#1163, separate from OpenMath.
+  # The two models and inputs from lutaml#1163, separate from OpenMath.
   class Body < Lutaml::Model::Serializable
     attribute :content, :string
     xml do
