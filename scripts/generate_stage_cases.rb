@@ -127,7 +127,7 @@ provenance = {
                         rescue StandardError
                           nil
                         end) },
-        "dependencies" => { "lutaml-model" => Gem.loaded_specs["lutaml-model"].version.to_s },
+        "dependencies" => { "lutaml" => Gem.loaded_specs["lutaml"].version.to_s },
         "compiler" => nil,
         "binding" => { "schema" => "openmath-binding-table/1",
                        "version" => Openmath::Evaluation::BindingTable.default.version,

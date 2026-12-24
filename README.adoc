@@ -9,7 +9,7 @@ ecosystem; consumed by the plurimath gem.
 
 The complete OpenMath 2 object grammar — OMOBJ, OMS, OMV, OMI, OMB, OMSTR,
 OMF, OMA, OMBIND, OMBVAR, OME, OMATTR, OMATP, OMFOREIGN, OMR — modeled with
-{LutaML Model}[https://github.com/lutaml/lutaml-model] against the
+{LutaML Model}[https://github.com/lutaml/lutaml] against the
 authoritative schema (`schemas/openmath2.rnc`, vendored from
 OpenMath/OMSVN). Namespaced documents parse in both the unprefixed and the
 `om:`-prefixed form; round trips are byte-stable.

@@ -25,8 +25,7 @@ RSpec.describe OrderReproduction do
   it "measures the current environment and compares matching recorded inputs" do
     actual = JSON.parse(JSON.generate(described_class.run))
     expect(actual.fetch("ruby")).to eq(RUBY_DESCRIPTION)
-    # lutaml-model was renamed to lutaml (0.12); the saved record keeps the old name.
-    lutaml = Gem.loaded_specs["lutaml"] || Gem.loaded_specs["lutaml-model"]
+    lutaml = Gem.loaded_specs["lutaml"]
     expect(actual.fetch("dependencies").fetch(lutaml.name).fetch("version")).to eq(lutaml.version.to_s)
     if actual.fetch("ruby") == saved.fetch("ruby") && actual.fetch("dependencies") == saved.fetch("dependencies")
       expect(actual.fetch("adapters")).to eq(saved.fetch("adapters"))
@@ -73,13 +72,13 @@ RSpec.describe OrderReproduction do
 
   it "refuses a complete product assertion when an adapter cannot be measured" do
     report = { "coverage_complete" => false, "product_ordering_pass" => nil,
-               "adapters" => [{ "adapter" => "ox", "status" => "unavailable" }] }
+               "adapters" => [{ "adapter" => "rexml", "status" => "unavailable" }] }
     allow(described_class).to receive(:run).and_return(report)
     allow(described_class).to receive(:puts)
 
     expect do
       expect(described_class.main(["--assert-product"])).to eq(2)
-    end.to output(/OrderReproduction::CoverageError: refused complete adapter assertion: unavailable ox/).to_stderr
+    end.to output(/OrderReproduction::CoverageError: refused complete adapter assertion: unavailable rexml/).to_stderr
   end
 
   it "refuses unrecognized nodes and command options with typed diagnostics" do

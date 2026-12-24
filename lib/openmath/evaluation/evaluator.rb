@@ -89,7 +89,7 @@ module Openmath
       # The children of a container in document order: element_order names
       # each element as parsed; the per-type collections hold the values in
       # the same relative order, so a cursor per element name reconstructs
-      # the sequence. (lutaml-model's order tracking covers every content
+      # the sequence. (lutaml's order tracking covers every content
       # model as of 0.8.175 — see openmath#16.)
       CHILD_ATTRIBUTES = {
         "OMS" => :oms_value, "OMV" => :omv_value, "OMI" => :omi_value,
