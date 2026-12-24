@@ -11,7 +11,7 @@ module Openmath
 
       # [implementation, arity spec] where arity spec is an Integer or a
       # Range. The implementation receives the evaluated arguments.
-      REGISTRY = {
+      REGISTRY = Context.share({
         identity:     [->(args) { args.fetch(0) }, 1..1],
         rational:     [->(args) { rational(args) }, 2..2],
         plus:         [->(args) { numeric_fold(args, :+) }, 1..],
@@ -77,7 +77,7 @@ module Openmath
         simple_acceptance:  [->(args) { Constraint.simple_acceptance(args) }, 0..0],
         guarded_acceptance: [->(args) { Constraint.guarded_acceptance(args) }, 1..1],
         constraint:         [->(args) { Constraint.evaluate(args) }, 3..4],
-      }.freeze
+      })
 
       def implementation(operation)
         entry = REGISTRY[operation]
