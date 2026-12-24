@@ -28,6 +28,29 @@ RSpec.describe "Ractor safety" do
     expect(actual[1]).to be(true)
     expect(actual[2]).to eq(expected_xml)
   end
+
+  it "validates a CD document in a worker Ractor that builds its own schema" do
+    fixtures = File.expand_path("../fixtures/cds", __dir__)
+    valid = File.read(File.join(fixtures, "arith1.ocd")).freeze
+    invalid = "<CD><CDName>x</CDName></CD>".freeze
+    # Load the class on the main Ractor (a worker must not autoload); the
+    # CD schema itself stays unwrapped so the worker builds its own copy.
+    Openmath::CD::Collection.name
+
+    actual = ractor_value(Ractor.new(valid, invalid) do |good, bad|
+      errors = Openmath::CD::Collection.validate(good)
+      rejected = begin
+        Openmath::CD::Collection.validate!(bad)
+        false
+      rescue Openmath::Validation::ValidationError
+        true
+      end
+      [errors, rejected]
+    end)
+
+    expect(actual).to eq([[], true])
+  end
+
   it "scopes Context.with and restores the previous context" do
     other = Openmath::Context.new
     scoped = Openmath::Context.with(other) { Openmath::Context.current }
