@@ -110,7 +110,5 @@ end
 # Register the versioned model contexts on load (the main Ractor): a
 # non-main Ractor then seeds its context snapshot from them and parses
 # without registering models or touching model class state.
-unless RUBY_ENGINE == "opal"
-  Openmath::V2.register_models!
-  Openmath::V3.register_models!
-end
+Openmath::V2.register_models!
+Openmath::V3.register_models!
