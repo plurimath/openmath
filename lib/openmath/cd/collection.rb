@@ -68,9 +68,6 @@ module Openmath
       # Validates a CD document against the vendored omcd2.rng. Returns the
       # list of Openmath::Validation::Error objects; empty when valid.
       def self.validate(xml)
-        @schema ||= Leptris::XML::RelaxNG.parse_file(
-          File.expand_path("../../../schemas/omcd2.rng", __dir__),
-        )
         begin
           document = Leptris::XML.parse(xml, strict: true)
         rescue Leptris::XML::ParseError
@@ -78,10 +75,22 @@ module Openmath
                 [Openmath::Validation::Error.new("malformed XML", "/")]
         end
 
-        @schema.validate(document).map do |e|
+        cd_schema.validate(document).map do |e|
           Openmath::Validation::Error.new(e, nil)
         end
       end
+
+      # The parsed omcd2.rng, kept in the per-Ractor Context: a class-level
+      # memo would be written by the first non-main Ractor to validate
+      # (Ractor::IsolationError) and read back as an unshareable object.
+      def self.cd_schema
+        Openmath::Context.current.fetch([:cd_schema]) do
+          Leptris::XML::RelaxNG.parse_file(
+            File.expand_path("../../../schemas/omcd2.rng", __dir__),
+          )
+        end
+      end
+      private_class_method :cd_schema
 
       # Validates and raises ValidationError on any violation.
       def self.validate!(xml)
