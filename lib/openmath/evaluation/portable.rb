@@ -41,9 +41,19 @@ module Openmath
         }
       end
 
-      # Deterministic bytes: sorted keys, no whitespace variance.
+      # Deterministic bytes: keys sorted in the structure itself, because the
+      # generator's sort_keys option is not portable (the json bundled with
+      # Ruby 3.3 and 4.0 ignores it); no whitespace variance.
       def export_json
-        JSON.generate(export, sort_keys: true)
+        JSON.generate(sorted_keys(export))
+      end
+
+      def sorted_keys(value)
+        case value
+        when Hash then value.keys.sort.to_h { |key| [key, sorted_keys(value[key])] }
+        when Array then value.map { |item| sorted_keys(item) }
+        else value
+        end
       end
 
       # Writes the artifact; returns the bytes.

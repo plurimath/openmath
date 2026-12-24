@@ -27,6 +27,17 @@ RSpec.describe Openmath::Evaluation::Portable do
     expect(described_class.export_json).to eq(described_class.export_json)
   end
 
+  it "sorts keys in the structure, not through the JSON generator option" do
+    sorted = described_class.sorted_keys(
+      { "z" => [{ "b" => 1, "a" => [{ "d" => nil, "c" => 2 }] }], "a" => 1 },
+    )
+
+    expect(sorted.keys).to eq(["a", "z"])
+    expect(sorted["z"].first.keys).to eq(["a", "b"])
+    expect(sorted["z"].first["a"].first.keys).to eq(["c", "d"])
+    expect(described_class.export_json).to start_with('{"bindings":[')
+  end
+
   it "ships an artifact matching a fresh export (the CI gate)" do
     expect(described_class.check(artifact_path)).to be(true)
   end
