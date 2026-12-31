@@ -18,6 +18,20 @@ module Openmath
         end
       end
 
+      # Canonical official symbols whose operation the shipped table carries
+      # under a legacy spelling: MathML 4 and the official CDs name
+      # arith1/divide, minmax1/max, minmax1/min, linalg1/determinant and
+      # linalg1/vectorproduct, while the table (and its pinned portable
+      # artifact) predates the alignment. Lookup resolves these aliases to
+      # the existing binding; the table and its checksum stay unchanged.
+      ALIASES = Context.share({
+        "arith1/divide" => "arith1/divided_by",
+        "minmax1/max" => "arith1/max",
+        "minmax1/min" => "arith1/min",
+        "linalg1/determinant" => "linalg3/determinant",
+        "linalg1/vectorproduct" => "linalg1/vector_product",
+      })
+
       attr_reader :version, :bindings
 
       def initialize(bindings, version:)
@@ -42,9 +56,11 @@ module Openmath
         new(bindings, version: doc.fetch("version"))
       end
 
-      # The binding for a symbol, or nil when unbound.
+      # The binding for a symbol, or nil when unbound. A canonical symbol
+      # the shipped table spells differently resolves through ALIASES.
       def lookup(cd, name)
-        @by_key["#{cd}/#{name}"]
+        key = "#{cd}/#{name}"
+        @by_key[key] || @by_key[ALIASES[key]]
       end
 
       # The sha256 of the shipped table — the artifact's identity, pinned by

@@ -32,6 +32,38 @@ module Openmath
       sha256(left) == sha256(right)
     end
 
+    # The canonical binary encoding: the standard's binary form of the
+    # canonical object. The object is normalized through its canonical XML
+    # first (prefix, attribute order and insignificant whitespace gone), then
+    # encoded with the deterministic binary writer, so equal canonical
+    # objects have equal bytes: same object, same bytes, whatever the
+    # source spelling or model version.
+    def binary(object)
+      version = version_of(object)
+      normalized = Openmath.parse(canonical_document_xml(object), version: version)
+      Binary.encode(normalized, version: version)
+    end
+
+    def binary_sha256(object)
+      Digest::SHA256.hexdigest(binary(object))
+    end
+
+    def binary_equal?(left, right)
+      binary_sha256(left) == binary_sha256(right)
+    end
+
+    # The versioned hierarchy a canonical parse of +object+ uses: V3 objects
+    # stay V3, everything else parses as the published V2.
+    def version_of(object)
+      object.class.name.to_s.include?("::V3::") ? 3 : 2
+    end
+
+    def canonical_document_xml(object)
+      return xml(object) if element_name(object) == "OMOBJ"
+
+      %(<OMOBJ xmlns="#{NAMESPACE}">#{xml(object)}</OMOBJ>)
+    end
+
     def element(node, out, root: false)
       name = element_name(node)
       out << "<#{name}"
@@ -105,6 +137,10 @@ module Openmath
     end
 
     def ordered_children(node)
+      # Leaf models decoded from the binary encoding carry no element order;
+      # they have no children to walk.
+      return [] unless node.respond_to?(:element_order) && node.element_order
+
       Evaluation::Evaluator.ordered_children(node)
     end
 

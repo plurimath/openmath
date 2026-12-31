@@ -78,14 +78,31 @@ module Openmath
         when "csymbol" then csymbol(node)
         when "apply" then apply(node)
         when "lambda" then lambda_node(node)
+        when "bvar", "degree", "logbase", "domainofapplication", "lowlimit",
+             "uplimit", "condition", "sep", "piece", "otherwise"
+          qualifier_or_operator(name, node)
         when "ci" then variable(node)
         when "cn" then number(node)
         when "cs" then string(node)
-        when ContentMathMLOperators::TABLE then operator(name, node)
         else
-          raise Error, "unsupported Content MathML element #{name.inspect} " \
-                       "(outside the strict semantic core)"
+          if ContentMathMLOperators.operator?(name)
+            transform(name, node, node.element_children)
+          else
+            raise Error, "unsupported Content MathML element #{name.inspect} " \
+                         "(outside the strict semantic core)"
+          end
         end
+      end
+
+      # piece and otherwise are operators (piece1/piece, piece1/otherwise)
+      # when they stand as operators; a qualifier such as bvar outside the
+      # forms the reader supports refuses typed.
+      def qualifier_or_operator(name, node)
+        return transform(name, node, node.element_children) if ContentMathMLOperators.operator?(name)
+
+        raise Error, "Content MathML qualifier #{name.inspect} is only " \
+                     "supported in the forms the reader transforms " \
+                     "(outside the strict semantic core)"
       end
 
       def single(node)
@@ -97,12 +114,11 @@ module Openmath
         # application (the standard's transform of <plus/>x y</math>).
         if children.size > 1
           first = children.first.name
-          if ContentMathMLOperators::TABLE.key?(first)
-            application = model(:Oma)
-            slot(application, operator(first, children.first))
-            children.drop(1).each { |child| slot(application, element(child)) }
-            return application
-          elsif children.size > 1 && %w[apply csymbol].include?(first)
+          if first == "lambda"
+            raise Error, "math with #{children.size} children"
+          elsif ContentMathMLOperators.operator?(first)
+            return transform(first, children.first, children.drop(1))
+          elsif %w[apply csymbol].include?(first)
             application = element(children.first)
             raise Error, "math with #{children.size} children" unless application.is_a?(hierarchy.const_get(:Oma))
 
@@ -136,17 +152,38 @@ module Openmath
           raise Error, "apply without children"
         end
 
-        model(:Oma).tap do |application|
-          # Non-strict form: the operator element leads the apply and its
-          # arguments follow as siblings.
-          head = children.first
-          if ContentMathMLOperators::TABLE.key?(head.name)
-            slot(application, operator(head.name, head))
-            children.drop(1).each { |child| slot(application, element(child)) }
+        head = children.first
+        # Non-strict form: the operator element leads the apply and its
+        # arguments follow as siblings. The strict container form (lambda,
+        # csymbol) already carries its arguments as children.
+        if head.name == "lambda"
+          # The deprecated non-strict apply form carries bvars as siblings
+          # of the lambda head; a lambda element carrying its own bvar and
+          # body stands as the whole apply.
+          if head.element_children.any?
+            raise Error, "apply lambda with extra children" unless children.size == 1
+
+            lambda_node(head)
           else
+            lambda_apply(children.drop(1))
+          end
+        elsif ContentMathMLOperators.operator?(head.name)
+          transform(head.name, head, children.drop(1))
+        else
+          model(:Oma).tap do |application|
             children.each { |child| slot(application, element(child)) }
           end
         end
+      end
+
+      def lambda_apply(arguments)
+        bvars = arguments.select { |child| child.name == "bvar" }
+        body = arguments.reject { |child| child.name == "bvar" }
+        unless bvars.any? && body.size == 1
+          raise Error, "apply lambda needs bvar qualifiers and one body"
+        end
+
+        lambda_node_from(bvars, body.first)
       end
 
       # MathML 4 deprecates the non-strict bind form: lambda carries no
@@ -159,17 +196,21 @@ module Openmath
         raise Error, "lambda without a body" if rest.empty?
         raise Error, "lambda with more than one body" if rest.size > 1
 
+        lambda_node_from(bvar, rest.first)
+      end
+
+      def lambda_node_from(bvars, body_node)
         binder = model(:Ombind)
         slot(binder, lambda_symbol)
         vars_container = model(:Ombvar)
-        bvar.each do |child|
+        bvars.each do |child|
           variable = child.element_children.first
           raise Error, "bvar without a variable" unless variable
 
           slot(vars_container, element(variable))
         end
         slot(binder, vars_container)
-        slot(binder, element(rest.first))
+        slot(binder, element(body_node))
         binder
       end
 
@@ -286,17 +327,129 @@ module Openmath
         end
       end
 
-      def operator(name, node)
-        cd, symbol_name = ContentMathMLOperators::TABLE.fetch(name)
-        children = node.element_children
-        if children.empty?
+      # The non-strict operator transform (MathML 4 Strict Content MathML
+      # Transformation Algorithm): the element name and its argument nodes
+      # become an application of the OpenMath symbol (or the symbol alone
+      # for a nullary constant). Forms the standard resolves by arity or
+      # attribute — minus, root, interval, set, list, log — pick their
+      # target here.
+      def transform(name, node, argument_nodes)
+        arguments = argument_nodes.reject { |child| child.name == "logbase" }
+        case name
+        when "root"
+          return root_transform(argument_nodes)
+        when "log"
+          return log_transform(argument_nodes)
+        when "interval"
+          return interval_transform(node, argument_nodes)
+        when "set"
+          return set_transform(node, argument_nodes)
+        when "list"
+          return list_transform(node, argument_nodes)
+        end
+
+        cd, symbol_name = ContentMathMLOperators.primary(name, arity: arguments.size)
+        if arguments.empty?
           # A nullary operator stands alone (a constant symbol).
           symbol(cd, symbol_name)
         else
           model(:Oma).tap do |application|
             slot(application, symbol(cd, symbol_name))
-            children.each { |child| slot(application, element(child)) }
+            arguments.each { |child| slot(application, element(child)) }
           end
+        end
+      end
+
+      # <root> with one argument is the square root: arith1/root takes the
+      # radicand and the degree. A degree qualifier supplies the degree.
+      def root_transform(argument_nodes)
+        degree_node = argument_nodes.find { |child| child.name == "degree" }
+        rest = argument_nodes.reject { |child| %w[degree].include?(child.name) }
+        if rest.size == 2 && degree_node.nil?
+          return model(:Oma).tap do |application|
+            slot(application, symbol("arith1", "root"))
+            slot(application, element(rest.first))
+            slot(application, element(rest.last))
+          end
+        end
+        raise Error, "root without exactly one radicand" unless rest.size == 1
+
+        degree = if degree_node
+                   child = degree_node.element_children.first
+                   raise Error, "degree without a value" unless child
+
+                   element(child)
+                 else
+                   integer_value("2")
+                 end
+        model(:Oma).tap do |application|
+          slot(application, symbol("arith1", "root"))
+          slot(application, element(rest.first))
+          slot(application, degree)
+        end
+      end
+
+      # <log> with an optional logbase: transc1/log takes the base and the
+      # argument; the default base is 10 (MathML 4, "Logarithms").
+      def log_transform(argument_nodes)
+        base_node = argument_nodes.find { |child| child.name == "logbase" }
+        rest = argument_nodes.reject { |child| child.name == "logbase" }
+        raise Error, "log without exactly one argument" unless rest.size == 1
+
+        base = if base_node
+                 child = base_node.element_children.first
+                 raise Error, "logbase without a value" unless child
+
+                 element(child)
+               else
+                 integer_value("10")
+               end
+        model(:Oma).tap do |application|
+          slot(application, symbol("transc1", "log"))
+          slot(application, base)
+          slot(application, element(rest.first))
+        end
+      end
+
+      # <interval closure="..."> maps to the interval1 symbol for its
+      # closure: cc (closed, the default), oc, co or oo.
+      INTERVAL_SYMBOLS = Context.share({
+        "closed" => "interval_cc", "open" => "interval_oo",
+        "open-closed" => "interval_oc", "closed-open" => "interval_co",
+      })
+
+      def interval_transform(node, argument_nodes)
+        closure = node["closure"] || "closed"
+        symbol_name = INTERVAL_SYMBOLS[closure]
+        unless symbol_name
+          raise Error, "unsupported interval closure #{closure.inspect}"
+        end
+        raise Error, "interval without two endpoints" unless argument_nodes.size == 2
+
+        model(:Oma).tap do |application|
+          slot(application, symbol("interval1", symbol_name))
+          argument_nodes.each { |child| slot(application, element(child)) }
+        end
+      end
+
+      def set_transform(node, argument_nodes)
+        symbol_name = node["type"] == "multiset" ? "multiset" : "set"
+        cd = node["type"] == "multiset" ? "multiset1" : "set1"
+        model(:Oma).tap do |application|
+          slot(application, symbol(cd, symbol_name))
+          argument_nodes.each { |child| slot(application, element(child)) }
+        end
+      end
+
+      def list_transform(node, argument_nodes)
+        if node["order"]
+          raise Error, "list order attribute #{node['order'].inspect} has no " \
+                       "OpenMath form"
+        end
+
+        model(:Oma).tap do |application|
+          slot(application, symbol("list1", "list"))
+          argument_nodes.each { |child| slot(application, element(child)) }
         end
       end
 

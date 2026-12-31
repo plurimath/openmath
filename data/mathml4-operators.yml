@@ -1,0 +1,394 @@
+# The MathML 4 Content MathML operator table: every non-strict
+# operator element mapped to the OpenMath content-dictionary symbols
+# the standard's Strict Content MathML Transformation Algorithm
+# names, in preference order (the first symbol is the primary
+# transform target). Pinned from the W3C MathML 4 operator table
+# (contm-ops, "The Content MathML Operators"); see
+# docs/MATHML4_OPERATORS.md for provenance and the reproducer.
+schema: openmath-mathml4-operators/1
+source: https://www.w3.org/TR/mathml4/#contm_ops
+operators:
+  abs:
+    class: unary-arith
+    symbols: [arith1/abs]
+  and:
+    class: nary-logical
+    symbols: [logic1/and]
+  approx:
+    class: binary-reln
+    symbols: [relation1/approx]
+  arccos:
+    class: unary-elementary
+    symbols: [transc1/arccos]
+  arccosh:
+    class: unary-elementary
+    symbols: [transc1/arccosh]
+  arccot:
+    class: unary-elementary
+    symbols: [transc1/arccot]
+  arccoth:
+    class: unary-elementary
+    symbols: [transc1/arccoth]
+  arccsc:
+    class: unary-elementary
+    symbols: [transc1/arccsc]
+  arccsch:
+    class: unary-elementary
+    symbols: [transc1/arccsch]
+  arcsec:
+    class: unary-elementary
+    symbols: [transc1/arcsec]
+  arcsech:
+    class: unary-elementary
+    symbols: [transc1/arcsech]
+  arcsin:
+    class: unary-elementary
+    symbols: [transc1/arcsin]
+  arcsinh:
+    class: unary-elementary
+    symbols: [transc1/arcsinh]
+  arctan:
+    class: unary-elementary
+    symbols: [transc1/arctan]
+  arctanh:
+    class: unary-elementary
+    symbols: [transc1/arctanh]
+  arg:
+    class: unary-arith
+    symbols: [complex1/argument]
+  card:
+    class: unary-set
+    symbols: [set1/size, multiset1/size]
+  cartesianproduct:
+    class: nary-set
+    symbols: [set1/cartesian_product]
+  ceiling:
+    class: unary-arith
+    symbols: [rounding1/ceiling]
+  codomain:
+    class: unary-functional
+    symbols: [fns1/range]
+  complexes:
+    class: constant-set
+    symbols: [setname1/C]
+  compose:
+    class: nary-functional
+    symbols: [fns1/left_compose]
+  conjugate:
+    class: unary-arith
+    symbols: [complex1/conjugate]
+  cos:
+    class: unary-elementary
+    symbols: [transc1/cos]
+  cosh:
+    class: unary-elementary
+    symbols: [transc1/cosh]
+  cot:
+    class: unary-elementary
+    symbols: [transc1/cot]
+  coth:
+    class: unary-elementary
+    symbols: [transc1/coth]
+  csc:
+    class: unary-elementary
+    symbols: [transc1/csc]
+  csch:
+    class: unary-elementary
+    symbols: [transc1/csch]
+  curl:
+    class: unary-veccalc
+    symbols: [veccalc1/curl]
+  determinant:
+    class: unary-linalg
+    symbols: [linalg1/determinant]
+  diff:
+    class: Differential-Operator
+    symbols: [calculus1/diff]
+  divergence:
+    class: unary-veccalc
+    symbols: [veccalc1/divergence]
+  divide:
+    class: binary-arith
+    symbols: [arith1/divide]
+  domain:
+    class: unary-functional
+    symbols: [fns1/domain]
+  emptyset:
+    class: constant-set
+    symbols: [set1/emptyset, multiset1/emptyset]
+  eq:
+    class: nary-reln
+    symbols: [relation1/eq]
+  equivalent:
+    class: binary-logical
+    symbols: [logic1/equivalent]
+  eulergamma:
+    class: constant-arith
+    symbols: [nums1/gamma]
+  exists:
+    class: quantifier
+    symbols: [quant1/exists]
+  exp:
+    class: unary-arith
+    symbols: [transc1/exp]
+  exponentiale:
+    class: constant-arith
+    symbols: [nums1/e]
+  factorial:
+    class: unary-arith
+    symbols: [integer1/factorial]
+  factorof:
+    class: binary-reln
+    symbols: [integer1/factorof]
+  'false':
+    class: constant-arith
+    symbols: [logic1/false]
+  floor:
+    class: unary-arith
+    symbols: [rounding1/floor]
+  forall:
+    class: quantifier
+    symbols: [quant1/forall]
+  gcd:
+    class: nary-arith
+    symbols: [arith1/gcd]
+  geq:
+    class: nary-reln
+    symbols: [relation1/geq]
+  grad:
+    class: unary-veccalc
+    symbols: [veccalc1/grad]
+  gt:
+    class: nary-reln
+    symbols: [relation1/gt]
+  ident:
+    class: unary-functional
+    symbols: [fns1/identity]
+  image:
+    class: unary-functional
+    symbols: [fns1/image]
+  imaginary:
+    class: unary-arith
+    symbols: [complex1/imaginary]
+  imaginaryi:
+    class: constant-arith
+    symbols: [nums1/i]
+  implies:
+    class: binary-logical
+    symbols: [logic1/implies]
+  in:
+    class: binary-set
+    symbols: [set1/in]
+  infinity:
+    class: constant-arith
+    symbols: [nums1/infinity]
+  int:
+    class: int
+    symbols: [calculus1/int, calculus1/defint]
+  integers:
+    class: constant-set
+    symbols: [setname1/Z]
+  intersect:
+    class: nary-set
+    symbols: [set1/intersect]
+  interval:
+    class: interval
+    symbols: [interval1/interval_cc, interval1/interval_oc, interval1/interval_co, interval1/interval_oo]
+  inverse:
+    class: unary-functional
+    symbols: [fns1/inverse]
+  lambda:
+    class: lambda
+    symbols: [fns1/lambda]
+  laplacian:
+    class: unary-veccalc
+    symbols: [veccalc1/Laplacian]
+  lcm:
+    class: nary-arith
+    symbols: [arith1/lcm]
+  leq:
+    class: nary-reln
+    symbols: [relation1/leq]
+  limit:
+    class: limit
+    symbols: [limit1/limit, limit1/both_sides, limit1/above, limit1/below, limit1/null]
+  list:
+    class: nary-setlist-constructor
+    symbols: [list1/list]
+  ln:
+    class: unary-functional
+    symbols: [transc1/ln]
+  log:
+    class: unary-functional
+    symbols: [transc1/log]
+  lt:
+    class: nary-reln
+    symbols: [relation1/lt]
+  matrix:
+    class: nary-constructor
+    symbols: [linalg2/matrix]
+  matrixrow:
+    class: nary-constructor
+    symbols: [linalg2/matrixrow]
+  max:
+    class: nary-minmax
+    symbols: [minmax1/max]
+  mean:
+    class: nary-stats
+    symbols: [s_dist1/mean, s_data1/mean]
+  median:
+    class: nary-stats
+    symbols: [s_data1/median]
+  min:
+    class: nary-minmax
+    symbols: [minmax1/min]
+  minus:
+    class: unary-arith
+    symbols: [arith1/minus, arith1/unary_minus]
+  mode:
+    class: nary-stats
+    symbols: [s_data1/mode]
+  moment:
+    class: unary-functional
+    symbols: [s_dist1/moment, s_data1/moment]
+  naturalnumbers:
+    class: constant-set
+    symbols: [setname1/N]
+  neq:
+    class: binary-reln
+    symbols: [relation1/neq]
+  not:
+    class: unary-logical
+    symbols: [logic1/not]
+  notanumber:
+    class: constant-arith
+    symbols: [nums1/NaN]
+  notin:
+    class: binary-set
+    symbols: [set1/notin]
+  notprsubset:
+    class: binary-set
+    symbols: [set1/notprsubset]
+  notsubset:
+    class: binary-set
+    symbols: [set1/notsubset]
+  or:
+    class: nary-logical
+    symbols: [logic1/or]
+  otherwise:
+    class: Constructor
+    symbols: [piece1/otherwise]
+  outerproduct:
+    class: binary-linalg
+    symbols: [linalg1/outerproduct]
+  partialdiff:
+    class: partialdiff
+    symbols: [calculus1/partialdiff, calculus1/partialdiffdegree]
+  pi:
+    class: constant-arith
+    symbols: [nums1/pi]
+  piece:
+    class: Constructor
+    symbols: [piece1/piece]
+  piecewise:
+    class: Constructor
+    symbols: [piece1/piecewise]
+  plus:
+    class: nary-arith
+    symbols: [arith1/plus]
+  power:
+    class: binary-arith
+    symbols: [arith1/power]
+  primes:
+    class: constant-set
+    symbols: [setname1/P]
+  product:
+    class: product
+    symbols: [arith1/product]
+  prsubset:
+    class: nary-set-reln
+    symbols: [set1/prsubset]
+  quotient:
+    class: binary-arith
+    symbols: [integer1/quotient]
+  rationals:
+    class: constant-set
+    symbols: [setname1/Q]
+  real:
+    class: unary-arith
+    symbols: [complex1/real]
+  reals:
+    class: constant-set
+    symbols: [setname1/R]
+  rem:
+    class: binary-arith
+    symbols: [integer1/remainder]
+  root:
+    class: unary-arith
+    symbols: [arith1/root]
+  scalarproduct:
+    class: binary-linalg
+    symbols: [linalg1/scalarproduct]
+  sdev:
+    class: nary-stats
+    symbols: [s_dist1/sdev, s_data1/sdev]
+  sec:
+    class: unary-elementary
+    symbols: [transc1/sec]
+  sech:
+    class: unary-elementary
+    symbols: [transc1/sech]
+  selector:
+    class: nary-linalg
+    symbols: [linalg1/vector_selector, linalg1/matrix_selector]
+  set:
+    class: nary-setlist-constructor
+    symbols: [set1/set]
+  setdiff:
+    class: binary-set
+    symbols: [set1/setdiff, multiset1/setdiff]
+  sin:
+    class: unary-elementary
+    symbols: [transc1/sin]
+  sinh:
+    class: unary-elementary
+    symbols: [transc1/sinh]
+  subset:
+    class: nary-set-reln
+    symbols: [set1/subset]
+  sum:
+    class: sum
+    symbols: [arith1/sum]
+  tan:
+    class: unary-elementary
+    symbols: [transc1/tan]
+  tanh:
+    class: unary-elementary
+    symbols: [transc1/tanh]
+  tendsto:
+    class: binary-reln
+    symbols: [limit1/limit]
+  times:
+    class: nary-arith
+    symbols: [arith1/times]
+  transpose:
+    class: unary-linalg
+    symbols: [linalg1/transpose]
+  'true':
+    class: constant-arith
+    symbols: [logic1/true]
+  union:
+    class: nary-set
+    symbols: [set1/union]
+  variance:
+    class: nary-stats
+    symbols: [s_dist1/variance, s_data1/variance]
+  vector:
+    class: nary-constructor
+    symbols: [linalg2/vector]
+  vectorproduct:
+    class: binary-linalg
+    symbols: [linalg1/vectorproduct]
+  xor:
+    class: nary-logical
+    symbols: [logic1/xor]

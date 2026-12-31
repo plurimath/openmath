@@ -107,6 +107,49 @@ RSpec.describe Openmath::Canonical do
     expect(reparsed.canonical_sha256).to eq(object.canonical_sha256)
   end
 
+  describe "canonical binary serialization" do
+    it "emits deterministic bytes for syntactic variants of one object" do
+      variant = Openmath.parse(
+        '<om:OMOBJ xmlns:om="http://www.openmath.org/OpenMath">' \
+        "<om:OMA><om:OMS om:name=\"plus\" om:cd=\"arith1\"/>" \
+        "<om:OMI> 1 </om:OMI><om:OMI>2</om:OMI></om:OMA></om:OMOBJ>",
+        version: 2,
+      )
+
+      expect(plus.to_canonical_binary).to eq(variant.to_canonical_binary)
+      expect(plus.canonical_binary_sha256).to eq(variant.canonical_binary_sha256)
+      expect(Openmath.canonical_binary_equal?(plus, variant)).to be(true)
+      expect(plus.to_canonical_binary).to be_a(String)
+      expect(plus.to_canonical_binary.encoding).to eq(Encoding::ASCII_8BIT)
+    end
+
+    it "round-trips through the binary decoder to the same canonical object" do
+      decoded = Openmath::Binary.decode(plus.to_canonical_binary)
+      expect(decoded.to_canonical_xml).to eq(plus.to_canonical_xml)
+      expect(decoded.canonical_binary_sha256).to eq(plus.canonical_binary_sha256)
+      expect(Openmath.canonical_equal?(plus, decoded)).to be(true)
+    end
+
+    it "differs for different objects and ignores model version" do
+      other = Openmath.parse(
+        '<OMOBJ xmlns="http://www.openmath.org/OpenMath">' \
+        '<OMA><OMS cd="arith1" name="plus"/><OMI>1</OMI><OMI>3</OMI></OMA>' \
+        "</OMOBJ>",
+        version: 2,
+      )
+      v3 = Openmath.parse(plus.to_xml, version: 3)
+
+      expect(Openmath.canonical_binary_equal?(plus, other)).to be(false)
+      expect(Openmath.canonical_binary_equal?(plus, v3)).to be(true)
+    end
+
+    it "encodes a bare element by wrapping it in OMOBJ" do
+      element = plus.oma_value.first
+      decoded = Openmath::Binary.decode(Openmath::Canonical.binary(element))
+      expect(decoded.to_canonical_xml).to eq(plus.to_canonical_xml)
+    end
+  end
+
   describe "Openmath.canonical_equal?" do
     it "is true for syntactic variants of one object" do
       variant = Openmath.parse(

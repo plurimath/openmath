@@ -1,0 +1,139 @@
+schema: openmath-canonical-vectors/1
+version: 1
+# Canonicalization vectors (provenance: README.md). Every vector's
+# canonical_xml, canonical_sha256 and canonical_binary_sha256 are pinned
+# values; equivalents share all three and distinct sources do not.
+vectors:
+  - id: prefix-and-attribute-order
+    source: '<om:OMOBJ xmlns:om="http://www.openmath.org/OpenMath"><om:OMA><om:OMS om:name="plus" om:cd="arith1"/><om:OMI>1</om:OMI><om:OMI>2</om:OMI></om:OMA></om:OMOBJ>'
+    canonical_xml: '<OMOBJ xmlns="http://www.openmath.org/OpenMath"><OMA><OMS cd="arith1" name="plus"/><OMI>1</OMI><OMI>2</OMI></OMA></OMOBJ>'
+    canonical_sha256: 96ebbca0d280dfaeabf582b09cdb8466798b50ec985a3809ba04e7d1621fb80f
+    canonical_binary_sha256: e6faefa79b67e3845ef995f35f56bbc360f598c65b82fc6cfe42833b0df0883c
+    equivalents:
+      - '<OMOBJ xmlns="http://www.openmath.org/OpenMath"><OMA><OMS cd="arith1" name="plus"/><OMI>1</OMI><OMI>2</OMI></OMA></OMOBJ>'
+    distinct:
+      - '<OMOBJ xmlns="http://www.openmath.org/OpenMath"><OMA><OMS cd="arith1" name="plus"/><OMI>1</OMI><OMI>3</OMI></OMA></OMOBJ>'
+  - id: whitespace-and-grouping
+    source: '<OMOBJ xmlns="http://www.openmath.org/OpenMath">
+  <OMA>
+    <OMS cd="arith1" name="plus" />
+    <OMI>
+      1 000
+    </OMI>
+    <OMI>2</OMI>
+  </OMA>
+</OMOBJ>'
+    canonical_xml: '<OMOBJ xmlns="http://www.openmath.org/OpenMath"><OMA><OMS cd="arith1" name="plus"/><OMI>1000</OMI><OMI>2</OMI></OMA></OMOBJ>'
+    canonical_sha256: ce0f6b89b762cec08f2e0e4a0ca1a341d0fc9c06e4a843ac17dd5a1a8851f9b8
+    canonical_binary_sha256: bc8e0ea93d1d2cbbb2cc7e5c488cfb4d1a5d6325287f5a0465e4a7fbf6d0aac2
+    equivalents:
+      - '<OMOBJ xmlns="http://www.openmath.org/OpenMath"><OMA><OMS cd="arith1" name="plus"/><OMI>1000</OMI><OMI>2</OMI></OMA></OMOBJ>'
+    distinct:
+      - '<OMOBJ xmlns="http://www.openmath.org/OpenMath"><OMA><OMS cd="arith1" name="plus"/><OMI>10001</OMI><OMI>2</OMI></OMA></OMOBJ>'
+  - id: attribute-order-on-symbol
+    binary_ids: true
+    source: '<OMOBJ xmlns="http://www.openmath.org/OpenMath"><OMS cdbase="http://example.org" id="s1" name="rational" cd="nums1"/></OMOBJ>'
+    canonical_xml: '<OMOBJ xmlns="http://www.openmath.org/OpenMath"><OMS cdbase="http://example.org" cd="nums1" id="s1" name="rational"/></OMOBJ>'
+    canonical_sha256: 37e1330da80393e71f258f9b83b90c110abf34e709058e32b82b0b2cdb972325
+    canonical_binary_sha256: 3b78d84b79e34b631739235cad59119fce4aea5b18d29eac3f7062c32e1e94fd
+    equivalents:
+      - '<OMOBJ xmlns="http://www.openmath.org/OpenMath"><OMS name="rational" cd="nums1" cdbase="http://example.org" id="s1"/></OMOBJ>'
+    distinct:
+      - '<OMOBJ xmlns="http://www.openmath.org/OpenMath"><OMS cd="nums1" name="ratio" cdbase="http://example.org" id="s1"/></OMOBJ>'
+  - id: string-content-verbatim
+    source: '<OMOBJ xmlns="http://www.openmath.org/OpenMath"><OMSTR>  spaced  text </OMSTR></OMOBJ>'
+    canonical_xml: '<OMOBJ xmlns="http://www.openmath.org/OpenMath"><OMSTR>  spaced  text </OMSTR></OMOBJ>'
+    canonical_sha256: c6e78daaca5e110b7f795db997337b4fbce8a17f0553322532ef4908c6bd5c00
+    canonical_binary_sha256: 32a8c47bf1220312ad00e3cbe613d5eae1dc9ad894fea2defd11e357b350592b
+    equivalents:
+      - '<OMOBJ xmlns="http://www.openmath.org/OpenMath"><OMSTR>  spaced  text </OMSTR></OMOBJ>'
+    distinct:
+      - '<OMOBJ xmlns="http://www.openmath.org/OpenMath"><OMSTR> spaced text </OMSTR></OMOBJ>'
+  - id: float-dec-spelling
+    source: '<OMOBJ xmlns="http://www.openmath.org/OpenMath"><OMF dec="1.5"/></OMOBJ>'
+    canonical_xml: '<OMOBJ xmlns="http://www.openmath.org/OpenMath"><OMF dec="1.5"/></OMOBJ>'
+    canonical_sha256: 0db03e693d770ee7ad705a01b91fe772da4f80b2b04d9e5a34ddd36ed4358b32
+    canonical_binary_sha256: 956449a4b81657df858b7bb3455d91e166f0abac6ff1184bde730ddb25a5be3f
+    equivalents:
+      - '<OMOBJ xmlns="http://www.openmath.org/OpenMath"><OMF dec="1.5"></OMF></OMOBJ>'
+    distinct:
+      - '<OMOBJ xmlns="http://www.openmath.org/OpenMath"><OMF dec="1.25"/></OMOBJ>'
+  - id: foreign-fragment
+    source: '<OMOBJ xmlns="http://www.openmath.org/OpenMath"><OME><OMS cd="error" name="annotation"/><OMFOREIGN encoding="MathML-Content"><math xmlns="http://www.w3.org/1998/Math/MathML"><ci>y</ci></math></OMFOREIGN></OME></OMOBJ>'
+    canonical_xml: '<OMOBJ xmlns="http://www.openmath.org/OpenMath"><OME><OMS cd="error" name="annotation"/><OMFOREIGN encoding="MathML-Content"><math xmlns="http://www.w3.org/1998/Math/MathML"><ci>y</ci></math></OMFOREIGN></OME></OMOBJ>'
+    canonical_sha256: c84258a80a831c9cef11e47162c78239e17b8a4d69b9452f06f99d99f06edc75
+    canonical_binary_sha256: 924b84931170f23db2d717f1cbb32f06b7280de17164a1ab7cf111d20212c16d
+    equivalents:
+      - '<OMOBJ xmlns="http://www.openmath.org/OpenMath"><OME><OMS cd="error" name="annotation"/><OMFOREIGN encoding="MathML-Content"><math xmlns="http://www.w3.org/1998/Math/MathML"><ci>y</ci></math></OMFOREIGN></OME></OMOBJ>'
+    distinct:
+      - '<OMOBJ xmlns="http://www.openmath.org/OpenMath"><OME><OMS cd="error" name="annotation"/><OMFOREIGN encoding="MathML-Content"><math xmlns="http://www.w3.org/1998/Math/MathML"><ci>z</ci></math></OMFOREIGN></OME></OMOBJ>'
+  - id: reference-target
+    binary_ids: true
+    source: '<OMOBJ xmlns="http://www.openmath.org/OpenMath"><OMA><OMS cd="arith1" name="plus"/><OMI id="t">6</OMI><OMR href="#t"/></OMA></OMOBJ>'
+    canonical_xml: '<OMOBJ xmlns="http://www.openmath.org/OpenMath"><OMA><OMS cd="arith1" name="plus"/><OMI id="t">6</OMI><OMR href="#t"/></OMA></OMOBJ>'
+    canonical_sha256: a424a8a4cb6bc19cdc962da878967539d50344b22eaef21929b1207818d8d109
+    canonical_binary_sha256: 05af4c955f032c6a6612c9513a6016fa325854b4cd666d04d32e033dd297b97b
+    equivalents:
+      - '<OMOBJ xmlns="http://www.openmath.org/OpenMath"><OMA><OMS cd="arith1" name="plus"/><OMI id="t">6</OMI><OMR href="#t"/></OMA></OMOBJ>'
+    distinct:
+      - '<OMOBJ xmlns="http://www.openmath.org/OpenMath"><OMA><OMS cd="arith1" name="plus"/><OMI id="t">6</OMI><OMI>6</OMI></OMA></OMOBJ>'
+  - id: nested-application
+    source: '<OMOBJ xmlns="http://www.openmath.org/OpenMath"><OMA><OMS cd="arith1" name="times"/><OMA><OMS cd="arith1" name="plus"/><OMV name="x"/><OMV name="y"/></OMA><OMV name="z"/></OMA></OMOBJ>'
+    canonical_xml: '<OMOBJ xmlns="http://www.openmath.org/OpenMath"><OMA><OMS cd="arith1" name="times"/><OMA><OMS cd="arith1" name="plus"/><OMV name="x"/><OMV name="y"/></OMA><OMV name="z"/></OMA></OMOBJ>'
+    canonical_sha256: 06fcc3816fdf476434c94c46d9762db28c39611ed977bd3a02606bee43bd1f65
+    canonical_binary_sha256: cfcd4d9b4f6a123052793b943e426dda65ea9cc9679113bbb61e4c94361e1385
+    equivalents:
+      - '<OMOBJ xmlns="http://www.openmath.org/OpenMath"><OMA><OMS cd="arith1" name="times"/><OMA><OMS cd="arith1" name="plus"/><OMV name="x"/><OMV name="y"/></OMA><OMV name="z"/></OMA></OMOBJ>'
+    distinct:
+      - '<OMOBJ xmlns="http://www.openmath.org/OpenMath"><OMA><OMS cd="arith1" name="times"/><OMV name="z"/><OMA><OMS cd="arith1" name="plus"/><OMV name="x"/><OMV name="y"/></OMA></OMA></OMOBJ>'
+  - id: binding-structure
+    source: '<OMOBJ xmlns="http://www.openmath.org/OpenMath"><OMBIND><OMS cd="fns1" name="lambda"/><OMBVAR><OMV name="x"/></OMBVAR><OMA><OMS cd="arith1" name="plus"/><OMV name="x"/><OMI>1</OMI></OMA></OMBIND></OMOBJ>'
+    canonical_xml: '<OMOBJ xmlns="http://www.openmath.org/OpenMath"><OMBIND><OMS cd="fns1" name="lambda"/><OMBVAR><OMV name="x"/></OMBVAR><OMA><OMS cd="arith1" name="plus"/><OMV name="x"/><OMI>1</OMI></OMA></OMBIND></OMOBJ>'
+    canonical_sha256: 0bf43334a22cc22d8c157f7a2fb02e994ed5ed67405c32c95e36cbe8317f1679
+    canonical_binary_sha256: 0043d4f99f14dd816c99cdfc7b9555a62c5aac9b5dfb9bd3c89e9d6a9ffc3349
+    equivalents:
+      - '<OMOBJ xmlns="http://www.openmath.org/OpenMath"><OMBIND><OMS cd="fns1" name="lambda"/><OMBVAR><OMV name="x"/></OMBVAR><OMA><OMS cd="arith1" name="plus"/><OMV name="x"/><OMI>1</OMI></OMA></OMBIND></OMOBJ>'
+    distinct:
+      - '<OMOBJ xmlns="http://www.openmath.org/OpenMath"><OMBIND><OMS cd="fns1" name="lambda"/><OMBVAR><OMV name="y"/></OMBVAR><OMA><OMS cd="arith1" name="plus"/><OMV name="y"/><OMI>1</OMI></OMA></OMBIND></OMOBJ>'
+# Alpha-equivalence vectors: structural / alpha equality outcomes.
+alpha:
+  - id: lambda-renaming
+    left: '<OMOBJ xmlns="http://www.openmath.org/OpenMath"><OMBIND><OMS cd="fns1" name="lambda"/><OMBVAR><OMV name="x"/></OMBVAR><OMA><OMS cd="arith1" name="plus"/><OMV name="x"/><OMI>1</OMI></OMA></OMBIND></OMOBJ>'
+    right: '<OMOBJ xmlns="http://www.openmath.org/OpenMath"><OMBIND><OMS cd="fns1" name="lambda"/><OMBVAR><OMV name="y"/></OMBVAR><OMA><OMS cd="arith1" name="plus"/><OMV name="y"/><OMI>1</OMI></OMA></OMBIND></OMOBJ>'
+    structural: false
+    alpha: true
+  - id: free-variable-distinct
+    left: '<OMOBJ xmlns="http://www.openmath.org/OpenMath"><OMBIND><OMS cd="fns1" name="lambda"/><OMBVAR><OMV name="x"/></OMBVAR><OMA><OMS cd="arith1" name="plus"/><OMV name="x"/><OMV name="z"/></OMA></OMBIND></OMOBJ>'
+    right: '<OMOBJ xmlns="http://www.openmath.org/OpenMath"><OMBIND><OMS cd="fns1" name="lambda"/><OMBVAR><OMV name="y"/></OMBVAR><OMA><OMS cd="arith1" name="plus"/><OMV name="y"/><OMV name="w"/></OMA></OMBIND></OMOBJ>'
+    structural: false
+    alpha: false
+  - id: nested-binders
+    left: '<OMOBJ xmlns="http://www.openmath.org/OpenMath"><OMBIND><OMS cd="fns1" name="lambda"/><OMBVAR><OMV name="x"/></OMBVAR><OMBIND><OMS cd="fns1" name="lambda"/><OMBVAR><OMV name="y"/></OMBVAR><OMA><OMS cd="arith1" name="plus"/><OMV name="x"/><OMV name="y"/></OMA></OMBIND></OMBIND></OMOBJ>'
+    right: '<OMOBJ xmlns="http://www.openmath.org/OpenMath"><OMBIND><OMS cd="fns1" name="lambda"/><OMBVAR><OMV name="a"/></OMBVAR><OMBIND><OMS cd="fns1" name="lambda"/><OMBVAR><OMV name="b"/></OMBVAR><OMA><OMS cd="arith1" name="plus"/><OMV name="a"/><OMV name="b"/></OMA></OMBIND></OMBIND></OMOBJ>'
+    structural: false
+    alpha: true
+  - id: shadowing-nearest-binder
+    left: '<OMOBJ xmlns="http://www.openmath.org/OpenMath"><OMBIND><OMS cd="fns1" name="lambda"/><OMBVAR><OMV name="x"/></OMBVAR><OMBIND><OMS cd="fns1" name="lambda"/><OMBVAR><OMV name="x"/></OMBVAR><OMV name="x"/></OMBIND></OMBIND></OMOBJ>'
+    right: '<OMOBJ xmlns="http://www.openmath.org/OpenMath"><OMBIND><OMS cd="fns1" name="lambda"/><OMBVAR><OMV name="a"/></OMBVAR><OMBIND><OMS cd="fns1" name="lambda"/><OMBVAR><OMV name="b"/></OMBVAR><OMV name="b"/></OMBIND></OMBIND></OMOBJ>'
+    structural: false
+    alpha: true
+  - id: shadowing-vs-outer-use
+    left: '<OMOBJ xmlns="http://www.openmath.org/OpenMath"><OMBIND><OMS cd="fns1" name="lambda"/><OMBVAR><OMV name="x"/></OMBVAR><OMBIND><OMS cd="fns1" name="lambda"/><OMBVAR><OMV name="x"/></OMBVAR><OMV name="x"/></OMBIND></OMBIND></OMOBJ>'
+    right: '<OMOBJ xmlns="http://www.openmath.org/OpenMath"><OMBIND><OMS cd="fns1" name="lambda"/><OMBVAR><OMV name="a"/></OMBVAR><OMBIND><OMS cd="fns1" name="lambda"/><OMBVAR><OMV name="b"/></OMBVAR><OMV name="a"/></OMBIND></OMBIND></OMOBJ>'
+    structural: false
+    alpha: false
+  - id: multi-variable-order
+    left: '<OMOBJ xmlns="http://www.openmath.org/OpenMath"><OMBIND><OMS cd="fns1" name="lambda"/><OMBVAR><OMV name="x"/><OMV name="y"/></OMBVAR><OMV name="x"/></OMBIND></OMOBJ>'
+    right: '<OMOBJ xmlns="http://www.openmath.org/OpenMath"><OMBIND><OMS cd="fns1" name="lambda"/><OMBVAR><OMV name="a"/><OMV name="b"/></OMBVAR><OMV name="a"/></OMBIND></OMOBJ>'
+    structural: false
+    alpha: true
+  - id: multi-variable-reordered
+    left: '<OMOBJ xmlns="http://www.openmath.org/OpenMath"><OMBIND><OMS cd="fns1" name="lambda"/><OMBVAR><OMV name="x"/><OMV name="y"/></OMBVAR><OMV name="x"/></OMBIND></OMOBJ>'
+    right: '<OMOBJ xmlns="http://www.openmath.org/OpenMath"><OMBIND><OMS cd="fns1" name="lambda"/><OMBVAR><OMV name="a"/><OMV name="b"/></OMBVAR><OMV name="b"/></OMBIND></OMOBJ>'
+    structural: false
+    alpha: false
+  - id: structural-variant-same-names
+    left: '<OMOBJ xmlns="http://www.openmath.org/OpenMath"><OMA><OMS cd="arith1" name="plus"/><OMI>1</OMI><OMI>2</OMI></OMA></OMOBJ>'
+    right: '<om:OMOBJ xmlns:om="http://www.openmath.org/OpenMath"><om:OMA><om:OMS om:name="plus" om:cd="arith1"/><om:OMI> 1 </om:OMI><om:OMI>2</om:OMI></om:OMA></om:OMOBJ>'
+    structural: true
+    alpha: true

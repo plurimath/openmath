@@ -154,4 +154,119 @@ RSpec.describe Openmath::ContentMathML do
 
     expect(Openmath.evaluate(object)).to eq(3)
   end
+
+  describe "the MathML 4 operator table" do
+    def body_of(markup)
+      object = parse('<math xmlns="http://www.w3.org/1998/Math/MathML">' \
+                     "#{markup}</math>")
+      Openmath::Canonical.xml(object)
+    end
+
+    it "maps divide, max, min and ident to their official CD symbols" do
+      expect(body_of("<apply><divide/><cn>8</cn><cn>2</cn></apply>"))
+        .to include('cd="arith1" name="divide"')
+      expect(body_of("<apply><max/><cn>1</cn><cn>3</cn></apply>"))
+        .to include('cd="minmax1" name="max"')
+      expect(body_of("<apply><min/><cn>1</cn><cn>3</cn></apply>"))
+        .to include('cd="minmax1" name="min"')
+      expect(body_of("<apply><ident/><ci>x</ci></apply>"))
+        .to include('cd="fns1" name="identity"')
+    end
+
+    it "maps the transcendental and rounding operators" do
+      expect(body_of("<apply><sin/><ci>x</ci></apply>"))
+        .to include('cd="transc1" name="sin"')
+      expect(body_of("<apply><ln/><ci>x</ci></apply>"))
+        .to include('cd="transc1" name="ln"')
+      expect(body_of("<apply><floor/><ci>x</ci></apply>"))
+        .to include('cd="rounding1" name="floor"')
+      expect(body_of("<apply><factorial/><ci>x</ci></apply>"))
+        .to include('cd="integer1" name="factorial"')
+      expect { parse('<math xmlns="http://www.w3.org/1998/Math/MathML">' \
+                     "<apply><nosuchop/><ci>x</ci></apply></math>") }
+        .to raise_error(Openmath::ContentMathML::Error, /nosuchop/)
+    end
+
+    it "maps the constant operator elements" do
+      expect(body_of("<pi/>")).to include('cd="nums1" name="pi"')
+      expect(body_of("<exponentiale/>")).to include('cd="nums1" name="e"')
+      expect(body_of("<infinity/>")).to include('cd="nums1" name="infinity"')
+      expect(body_of("<true/>")).to include('cd="logic1" name="true"')
+      expect(body_of("<integers/>")).to include('cd="setname1" name="Z"')
+      expect(body_of("<emptyset/>")).to include('cd="set1" name="emptyset"')
+    end
+
+    it "maps the set and list constructors" do
+      expect(body_of("<apply><union/><ci>A</ci><ci>B</ci></apply>"))
+        .to include('cd="set1" name="union"')
+      expect(body_of("<set><cn>1</cn><cn>2</cn></set>"))
+        .to include('cd="set1" name="set"')
+      expect(body_of('<set type="multiset"><cn>1</cn></set>'))
+        .to include('cd="multiset1" name="multiset"')
+      expect(body_of("<list><cn>1</cn><cn>2</cn></list>"))
+        .to include('cd="list1" name="list"')
+      expect(body_of("<matrix><matrixrow><cn>1</cn></matrixrow></matrix>"))
+        .to include('cd="linalg2" name="matrix"')
+    end
+
+    it "refuses the list order attribute with no OpenMath form" do
+      expect do
+        parse('<math xmlns="http://www.w3.org/1998/Math/MathML">' \
+              '<list order="numeric"><cn>2</cn><cn>1</cn></list></math>')
+      end.to raise_error(Openmath::ContentMathML::Error, /order attribute/)
+    end
+
+    it "maps the interval closures to the interval1 symbols" do
+      {
+        "" => "interval_cc",
+        ' closure="closed"' => "interval_cc",
+        ' closure="open"' => "interval_oo",
+        ' closure="open-closed"' => "interval_oc",
+        ' closure="closed-open"' => "interval_co",
+      }.each do |attribute, symbol|
+        markup = "<interval#{attribute}><cn>1</cn><cn>2</cn></interval>"
+        expect(body_of(markup)).to include(%(cd="interval1" name="#{symbol}"))
+      end
+    end
+
+    it "resolves unary root to the square root and honors a degree" do
+      expect(body_of("<apply><root/><ci>x</ci></apply>"))
+        .to include('cd="arith1" name="root"').and include("<OMI>2</OMI>")
+      degree = "<apply><root/><degree><cn>3</cn></degree><ci>x</ci></apply>"
+      expect(body_of(degree)).to include('cd="arith1" name="root"')
+        .and include("<OMI>3</OMI>")
+    end
+
+    it "resolves log with and without a logbase" do
+      expect(body_of("<apply><log/><ci>x</ci></apply>"))
+        .to include('cd="transc1" name="log"').and include("<OMI>10</OMI>")
+      expect(body_of("<apply><log/><logbase><cn>2</cn></logbase><ci>x</ci></apply>"))
+        .to include("<OMI>2</OMI>")
+    end
+
+    it "resolves unary and binary minus by arity" do
+      expect(body_of("<apply><minus/><ci>x</ci></apply>"))
+        .to include('cd="arith1" name="unary_minus"')
+      expect(body_of("<apply><minus/><ci>x</ci><cn>1</cn></apply>"))
+        .to include('cd="arith1" name="minus"')
+    end
+
+    it "evaluates canonical math symbols through the binding table aliases" do
+      expect(Openmath.evaluate(parse(
+        '<math xmlns="http://www.w3.org/1998/Math/MathML">' \
+        "<apply><divide/><cn>8</cn><cn>2</cn></apply></math>",
+      ))).to eq(4)
+      expect(Openmath.evaluate(parse(
+        '<math xmlns="http://www.w3.org/1998/Math/MathML">' \
+        "<apply><max/><cn>1</cn><cn>3</cn></apply></math>",
+      ))).to eq(3)
+    end
+
+    it "refuses qualifier forms the reader does not transform" do
+      expect do
+        parse('<math xmlns="http://www.w3.org/1998/Math/MathML">' \
+              "<apply><forall/><bvar><ci>x</ci></bvar><ci>P</ci></apply></math>")
+      end.to raise_error(Openmath::ContentMathML::Error, /qualifier/)
+    end
+  end
 end

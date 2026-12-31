@@ -25,6 +25,7 @@ module Openmath
     autoload :SignatureDocument, "openmath/cd/signature_document"
     autoload :SignatureCollection, "openmath/cd/signatures"
     autoload :Signatures, "openmath/cd/signatures"
+    autoload :Catalog, "openmath/cd/catalog"
 
     module_function
 

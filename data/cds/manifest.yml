@@ -1,0 +1,67 @@
+# Pinned official OpenMath content dictionaries and STS signature files.
+# Verbatim copies from the OpenMath/CDs collection (github.com/OpenMath/CDs),
+# commit cbf6075: .ocd files from cd/Official (the two experimental CDs,
+# mathmlkeys and linalg3, from cd/experimental); .sts files from sts/.
+# Regenerate with scripts/vendor_cds.rb; verify with vendor_cds.rb --check.
+schema: openmath-cds-manifest/1
+source: https://github.com/OpenMath/CDs
+commit: cbf6075
+cds:
+  - { cd: arith1, file: arith1.ocd, status: official, sha256: 8dab1c657db03b87da8ed3a139c2490df0e86076ab634c3804b757c5594f6d8a }
+  - { cd: calculus1, file: calculus1.ocd, status: official, sha256: bd61e71618800e50935bd4f8503ad3d7bd7f131456854cb5d7cb49fa3df780e7 }
+  - { cd: complex1, file: complex1.ocd, status: official, sha256: f3fd7eb99fcea16165a8ef44bf3adf6e14c2e6c462fbfe8cc425291d0ebaba91 }
+  - { cd: error, file: error.ocd, status: official, sha256: 19b7d3e8700ef9c227919aaf7cf7cc6956b61329273795b0a4f1ec0ce31c1a3a }
+  - { cd: fns1, file: fns1.ocd, status: official, sha256: 9d45eafcb9b527de68dee8f2a129fe8ec71667ef8490fa5e50ddb7eedd3f8c5e }
+  - { cd: integer1, file: integer1.ocd, status: official, sha256: e8844f0415a9078293717f075fa83a06985f0ba7ddca9cd74b1d234ff79d287d }
+  - { cd: interval1, file: interval1.ocd, status: official, sha256: f49fe43b4c1dc79d7972ed6fce79d02437d4920320cbd9faffdf460938717f6a }
+  - { cd: limit1, file: limit1.ocd, status: official, sha256: b104ee1a78b9c0528344b5b375ce1790296ddeaca9d8ef5429a80e4ae4e049c6 }
+  - { cd: linalg1, file: linalg1.ocd, status: official, sha256: 2aec606eea01c8011db4aa151df6f623efd10eb4ecc58429acb6ba8cd160227a }
+  - { cd: linalg2, file: linalg2.ocd, status: official, sha256: 3c472e80a97a2a3ec1fd2a534d3e24efc38f3e177bbd44d14cfb1770038f4aee }
+  - { cd: linalg3, file: linalg3.ocd, status: experimental, sha256: df91ccc41021dc67deedf5bde8e66642b54f76a950ab40a490e2593213676e2b }
+  - { cd: list1, file: list1.ocd, status: official, sha256: 789f2be93ea0d9fde24ca653072eca771ee85dd66e19fcb631e2b9f9ca14780a }
+  - { cd: logic1, file: logic1.ocd, status: official, sha256: 5bd450962d9ee3f867770608ce6f823b0ad705123afb9af5d1950a39a46498cd }
+  - { cd: mathmlkeys, file: mathmlkeys.ocd, status: experimental, sha256: 9dcff1cb9cf22e48f93a5a1d12c4a7111daa0a188d7a1b898453bb01c42182da }
+  - { cd: mathmltypes, file: mathmltypes.ocd, status: official, sha256: 576d3b662a9590d1df431f0dde211864dcb11a3d12fdeb997382a2f5a6177c88 }
+  - { cd: minmax1, file: minmax1.ocd, status: official, sha256: d91f0dfa4caf850002a86cf76d404479d8a183eb9b1653a44dabe6d1f9e04ce9 }
+  - { cd: multiset1, file: multiset1.ocd, status: official, sha256: b18aadbabc5d83ddb45e948b274b538de2acbcb88c4d9317dacd646c52de3674 }
+  - { cd: nums1, file: nums1.ocd, status: official, sha256: 691c8ebfaad1375bdd54c6084b223a093782aacc634151bdb49ba70938ddbbe5 }
+  - { cd: piece1, file: piece1.ocd, status: official, sha256: d7835f3eea72c2322a2b37dc45779676bb1593344bc826344bf536ea81caa89d }
+  - { cd: quant1, file: quant1.ocd, status: official, sha256: 58e065460b461514e83fc432372e1b598a5a589ed8c5992d20913a20c49db928 }
+  - { cd: relation1, file: relation1.ocd, status: official, sha256: 1c50e72514373c6d60c3f82c28936670ccb8615e8cf85b40de6ee747487842e6 }
+  - { cd: rounding1, file: rounding1.ocd, status: official, sha256: 35280066a32b9b527b4940dcf5f726639f197b980a212badce9df4efc237ed6b }
+  - { cd: s_data1, file: s_data1.ocd, status: official, sha256: 5992571d7c8942e309a5701aa7ae860c7b13424d51f079867c77adef2aa52cb3 }
+  - { cd: s_dist1, file: s_dist1.ocd, status: official, sha256: e44c089199ba5337cda22e933fdf61e3491d5441bcfb09d5e78df0971486b9a6 }
+  - { cd: set1, file: set1.ocd, status: official, sha256: 6d4995d2e7f1f24e062f52f600f33cceabe24e3055927e668dbea6a5dd0c5ea2 }
+  - { cd: setname1, file: setname1.ocd, status: official, sha256: 746cc460c6aec8601d72dbfe16b99451dcd24f165b2d9ec4f77b4f391bd54abd }
+  - { cd: sts, file: sts.ocd, status: official, sha256: 12080bc5486caeba73f14e6f748c9d5adfbba60c6244d1002588c2033ab49fa3 }
+  - { cd: transc1, file: transc1.ocd, status: official, sha256: 75ed9e263f1256e957d56fc30648835d3d0a0c1fc375947b0a2fa1bdf71a177d }
+  - { cd: veccalc1, file: veccalc1.ocd, status: official, sha256: 5a8b5dc4f26b535161cb98a74145f9077a4aaea3abba81643f96c67da187b0c8 }
+signatures:
+  - { cd: arith1, file: sts/arith1.sts, sha256: 08528bca424b8ab13a9fac03009841e3638174400a1154317633a0d8fdfbcb1f }
+  - { cd: calculus1, file: sts/calculus1.sts, sha256: da9e7b167081134e4bbd4573b11884ef3d78f5d815ff3c8632ad805441ff4aa1 }
+  - { cd: complex1, file: sts/complex1.sts, sha256: 5f06403c2b3557d0ba75fc4d3df36e5cab769d6d430d0837ce3c995c402a2408 }
+  - { cd: error, file: sts/error.sts, sha256: 1d97ca00ceafe0171be7eca5f940ca60ea4022c487af9fa63b33f33502390a97 }
+  - { cd: fns1, file: sts/fns1.sts, sha256: 3605b6539f3d39da3689fde45428249e7cc7e4c5e79b4cf3fd481cea25874207 }
+  - { cd: integer1, file: sts/integer1.sts, sha256: 72409e4ac97ad5483650f04b534b397d21d309b4e4d09e2ee545ea486e9129dd }
+  - { cd: interval1, file: sts/interval1.sts, sha256: 0b3629c556d5e1a54456e5ff9f71b9b083e8615558f04f20827cb2bfbd00dc27 }
+  - { cd: limit1, file: sts/limit1.sts, sha256: 68cf42e69b2af6715f775029d8c4186c5a10e9e68bf5180d4cb5eec1003a8791 }
+  - { cd: linalg1, file: sts/linalg1.sts, sha256: 69b665e8ac4e50644e19e56ebeb746f16a16b53092f7c21ab8b4ceb4625e7169 }
+  - { cd: linalg2, file: sts/linalg2.sts, sha256: 14dc08653b007fc40e3599b5f990c84380adef87b9a623bf6028d63c838a1867 }
+  - { cd: linalg3, file: sts/linalg3.sts, sha256: 5d26083f1837309047209ed0d0478199317ba6d634a6e3a37ca77c4c31e8b27d }
+  - { cd: list1, file: sts/list1.sts, sha256: 1d3bee92ad7fc9b3d98bfec1b992fd39b44e97231a7b2d4e556a96cc0aa793d3 }
+  - { cd: logic1, file: sts/logic1.sts, sha256: 697c753ea0c381b8135c2e45e152c628090b410e2c658adbc1f3c168febd82de }
+  - { cd: mathmltypes, file: sts/mathmltypes.sts, sha256: d393071995120f3fa286097e01cca7fe53c20fbe2ea0543b333fbc503d881d42 }
+  - { cd: minmax1, file: sts/minmax1.sts, sha256: a4559779dab5f3994fa1db9013d0d8fb803ba79a096926ec759d513f2349842a }
+  - { cd: multiset1, file: sts/multiset1.sts, sha256: 6321743259aa5dbc796d5732b6329fa424bb7fcc001438d865f90f8fa66ce64a }
+  - { cd: nums1, file: sts/nums1.sts, sha256: c15660fc31c82771a635f67876b6ce0fafb5f4693017ee2bcadea59ede27a72a }
+  - { cd: piece1, file: sts/piece1.sts, sha256: 20fa9a9bef106894b2c61428442a5bb8fb7584685dcabb4dddcb225d573a4899 }
+  - { cd: quant1, file: sts/quant1.sts, sha256: 3ff650d822938e6332f38130763310a133b624f692481effe020e8ff368619ba }
+  - { cd: relation1, file: sts/relation1.sts, sha256: e29251c0aafcf74f03cd5617f334437b93b83677a43d2247c9dbb0da020c8033 }
+  - { cd: rounding1, file: sts/rounding1.sts, sha256: d56135dc9f83a5cef9595a0348d3fb0c391d6b952e315f16b7c93d728659765e }
+  - { cd: s_data1, file: sts/s_data1.sts, sha256: 8a15310d51abb8d53ffea60dbbb2aaf85b3c119afef19e84159182ef10607eab }
+  - { cd: s_dist1, file: sts/s_dist1.sts, sha256: 2479983ed07fb33c51022c394738846b856add8b6fc466727b201fa8c19a44fe }
+  - { cd: set1, file: sts/set1.sts, sha256: 1eda2f41a20daf941627bf21f2a20c803639eca25664edf24f01b6d662daae73 }
+  - { cd: setname1, file: sts/setname1.sts, sha256: 56f91fc4131bd2acedbfa49fdd579ecf242310c9c0a228ec1eafdf08b6bf24c8 }
+  - { cd: sts, file: sts/sts.sts, sha256: 257ecea2ba2dd99786185a03c653552032b4c9806a08b8891818d90b46fc595c }
+  - { cd: transc1, file: sts/transc1.sts, sha256: b9afb1c9f1860376a7bfd41b41dd47194a0b22e84e5f3ce78ed78255ed542c5d }
+  - { cd: veccalc1, file: sts/veccalc1.sts, sha256: 899ed0b6cc77a6b86b667504457f528e6acaacb829131408a354222aa3bc7a5c }
