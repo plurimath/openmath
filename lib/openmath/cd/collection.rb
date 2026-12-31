@@ -67,9 +67,16 @@ module Openmath
 
       # Validates a CD document against the vendored omcd2.rng. Returns the
       # list of Openmath::Validation::Error objects; empty when valid.
+      #
+      # CDStatus and Role are enumerated <value> elements in the schema.
+      # RelaxNG compares those as whitespace-collapsed tokens; newer leptris
+      # releases compare the raw text, so official CDs that pad the value
+      # (e.g. "<CDStatus> official </CDStatus>") are normalized first to
+      # keep the schema's token semantics.
       def self.validate(xml)
         begin
-          document = Leptris::XML.parse(xml, strict: true)
+          document = Leptris::XML.parse(normalize_value_elements(xml),
+                                        strict: true)
         rescue Leptris::XML::ParseError
           raise Openmath::Validation::ValidationError,
                 [Openmath::Validation::Error.new("malformed XML", "/")]
@@ -91,6 +98,15 @@ module Openmath
         end
       end
       private_class_method :cd_schema
+
+      # Strips surrounding whitespace from the text of the schema's
+      # enumerated <value> elements (CDStatus, Role).
+      def self.normalize_value_elements(xml)
+        xml.gsub(%r{<(CDStatus|Role)>([^<]*)</\1>}) do
+          tag = Regexp.last_match(1)
+          "<#{tag}>#{Regexp.last_match(2).strip}</#{tag}>"
+        end
+      end
 
       # Validates and raises ValidationError on any violation.
       def self.validate!(xml)

@@ -46,14 +46,32 @@ OpenMath/OMSVN). Namespaced documents parse in both the unprefixed and the
   on every element give one deterministic form of an object — invariant
   under prefix choice, attribute order and insignificant whitespace —
   with `Openmath.canonical_equal?` as the explicit equality operation.
+  `#to_canonical_binary` / `#canonical_binary_sha256` give the
+  deterministic canonical binary encoding (the binary writer applied to
+  the canonical object), with `Openmath.canonical_binary_equal?`; the
+  pinned vectors in `corpora/canonical/` cover both forms.
+* **Structural equality and alpha-equivalence**: `Openmath.structural_equal?`
+  compares object trees with bound variable names significant;
+  `Openmath.alpha_equal?` compares modulo capture-avoiding renaming of
+  `OMBIND`/`OMBVAR` bound variables (de Bruijn binder positions, so
+  shadowing binds to the nearest binder and free variables keep their
+  names).
+* **Pinned official CDs and mapping drift**: the official OpenMath
+  content dictionaries and STS signature files the operator table and
+  binding table reference are bundled in `data/cds` with a sha256
+  manifest (`data/cds/manifest.yml`) and load as data through
+  `Openmath::CD::Catalog` (`symbols`, `include?`, `drift`, `signatures`).
+  `scripts/check_cd_map.rb` reports mapping coverage and drift; the
+  MathML 4 operator map resolves every symbol against the official CDs.
 
 * **Content MathML v4**: `Openmath::ContentMathML.parse`/`generate`
   ride the same content models (the plurimath#35 re-parenting) —
   csymbol ↔ symbol, apply ↔ application, lambda/bvar ↔ the binding
-  containers — with the MathML 4 operator table transforming to the
-  strict form, exact cn constructions (rational, based integers,
-  e-notation), and typed refusals for everything outside the semantic
-  core.
+  containers — with the full pinned MathML 4 operator table
+  (`data/mathml4-operators.yml`, 128 operator elements; `docs/MATHML4_OPERATORS.md`)
+  transforming to the strict form, exact cn constructions (rational,
+  based integers, e-notation), and typed refusals for everything outside
+  the semantic core.
 * **Binary encoding**: `Openmath::Binary.encode`/`decode` speak the
   standard's compact tagged format — both framings, streaming packets,
   internal and external references, the shared-object optimization backed

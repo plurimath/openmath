@@ -13,6 +13,7 @@ module Openmath
   autoload :Evaluation, "openmath/evaluation"
   autoload :Foreign, "openmath/foreign"
   autoload :Canonical, "openmath/canonical"
+  autoload :Equality, "openmath/equality"
   autoload :Binary, "openmath/binary"
   autoload :ContentMathML, "openmath/content_mathml"
   autoload :ContentMathMLOperators, "openmath/content_mathml_operators"
@@ -102,7 +103,25 @@ module Openmath
     Canonical.equal?(left, right)
   end
 
+  # Canonical binary equality: the canonical binary encodings hash
+  # identically (see Openmath::Canonical.binary).
+  def canonical_binary_equal?(left, right)
+    Canonical.binary_equal?(left, right)
+  end
+
+  # Structural equality: same object tree, bound variable names significant.
+  def structural_equal?(left, right)
+    Equality.structural_equal?(left, right)
+  end
+
+  # Alpha-equivalence: structurally equal modulo renaming of bound
+  # variables (OMBIND/OMBVAR).
+  def alpha_equal?(left, right)
+    Equality.alpha_equal?(left, right)
+  end
+
   module_function :parse, :validate!, :valid?, :parse_cd, :canonical_equal?,
+                  :canonical_binary_equal?, :structural_equal?, :alpha_equal?,
                   :parse_cdgroup, :validate_cdgroup!, :evaluate,
                   :evaluate_stochastic
 end

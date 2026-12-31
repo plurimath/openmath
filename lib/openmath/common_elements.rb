@@ -16,5 +16,15 @@ module Openmath
     def canonical_sha256
       Openmath::Canonical.sha256(self)
     end
+
+    # The canonical binary encoding (see Openmath::Canonical.binary):
+    # deterministic bytes for the same mathematical object.
+    def to_canonical_binary
+      Openmath::Canonical.binary(self)
+    end
+
+    def canonical_binary_sha256
+      Openmath::Canonical.binary_sha256(self)
+    end
   end
 end

@@ -96,10 +96,17 @@ module Openmath
       complement = model.complement
       return unless complement
 
-      complement.entries.reject! { |entry| foreign_residue?(entry) }
-      complement.unknown_children.delete_if do |_, entries|
-        entries.reject! { |entry| foreign_residue?(entry) }
-        entries.empty?
+      # Lutaml returns shared frozen empty containers until a first entry
+      # is recorded (lutaml 0.12.6x); only mutable, non-empty ones need
+      # releasing.
+      entries = complement.entries
+      entries.reject! { |entry| foreign_residue?(entry) } unless entries.empty?
+      unknown = complement.unknown_children
+      return if unknown.empty?
+
+      unknown.delete_if do |_, list|
+        list.reject! { |entry| foreign_residue?(entry) }
+        list.empty?
       end
     end
 

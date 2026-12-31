@@ -494,7 +494,7 @@ module Openmath
       end
 
       def CHILDREN(node)
-        return [] unless node.respond_to?(:element_order)
+        return [] unless node.respond_to?(:element_order) && node.element_order
 
         Evaluation::Evaluator.ordered_children(node)
       end
@@ -507,8 +507,8 @@ module Openmath
 
         unless cdbase(node).nil?
           uri = cdbase(node)
-          out << TAG_CDBASE.chr
-          out << (uri.bytesize >= 256 ? 1 : 0).chr
+          long = uri.bytesize >= 256
+          out << tag_byte(TAG_CDBASE, false, long)
           Binary.write_length(out, uri.bytesize)
           out << uri.b
         end
