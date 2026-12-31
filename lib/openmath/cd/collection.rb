@@ -102,8 +102,9 @@ module Openmath
       # Strips surrounding whitespace from the text of the schema's
       # enumerated <value> elements (CDStatus, Role).
       def self.normalize_value_elements(xml)
-        xml.gsub(%r{<(CDStatus|Role)>\s*([^<]*?)\s*</\1>}) do
-          "<#{Regexp.last_match(1)}>#{Regexp.last_match(2).strip}</#{Regexp.last_match(1)}>"
+        xml.gsub(%r{<(CDStatus|Role)>([^<]*)</\1>}) do
+          tag = Regexp.last_match(1)
+          "<#{tag}>#{Regexp.last_match(2).strip}</#{tag}>"
         end
       end
 
