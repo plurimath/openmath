@@ -32,7 +32,7 @@ jobs:
       - uses: actions/checkout@v4
       - uses: ruby/setup-ruby@v1
         with:
-          ruby-version: "3.3"
+          ruby-version: "4.1"
           bundler-cache: true
       # The shipped portable-bindings.json must equal a fresh export byte
       # for byte (the rs/wasm replay lanes consume exactly these bytes).
