@@ -26,7 +26,7 @@ Gem::Specification.new do |spec|
   end
   spec.require_paths = ["lib"]
 
-  spec.add_dependency "lutaml", "~> 0.12.53"
+  spec.add_dependency "lutaml", "~> 0.12"
   spec.add_dependency "moxml", "~> 0.7"
   # RelaxNG validation and the XML engine run through leptris; nokogiri
   # stays a development dependency for the engine-matrix spec only.
